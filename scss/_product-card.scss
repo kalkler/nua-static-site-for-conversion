@@ -1,0 +1,125 @@
+// Product card styles - _product-card.scss
+// Import this partial into your main SCSS (e.g. @import 'product-card';)
+//
+// Purpose:
+// - Make product images a uniform height (approx 30em) with object-fit: cover
+// - Add a subtle drop shadow and rounded corners to the card
+// - Provide tidy spacing for title/excerpt and button row
+//
+// Variables (override in your settings if needed)
+$pc-card-bg: #ffffff !default;
+$pc-card-radius: 8px !default;
+$pc-card-shadow: 0 8px 20px rgba(7, 22, 16, 0.06) !default;
+$pc-accent: #2B676F !default;
+$pc-muted: #666 !default;
+$pc-gap: 0.75rem !default;
+
+.product-card {
+  background: $pc-card-bg;
+  border-radius: 0;
+  box-shadow: $pc-card-shadow;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+  will-change: transform;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(7,22,16,0.09);
+  }
+
+  // Image wrapper / link
+  .product-link {
+    display: block;
+    width: 100%;
+    height: 18em;
+    text-decoration: none;
+    line-height: 0; // remove descender gaps
+    background: $lightGreen;
+    overflow: hidden;
+  }
+
+  // Ensure all product images are the same height and cropped nicely
+  .product-link img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem 0;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: $pc-accent;
+  }
+
+  .product-excerpt {
+    margin: 0 0 0.75rem 0;
+    color: $pc-muted;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    flex: 1 0 auto;
+  }
+
+  .product-actions,
+  .product-card-body > .product-actions,
+  .product-card-body > div[style*="display:flex"] {
+    // target the inline demo layout too
+    display: flex;
+    gap: $pc-gap;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  // Buttons: make the primary button visually prominent but inline with tertiary
+  .button {
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tertiary-button {
+    background: transparent;
+    border: 2px solid transparent;
+    color: $pc-accent;
+  }
+
+  .primary-button {
+    background: $pc-accent;
+    color: #fff;
+    border: 0;
+  }
+}
+
+/* Responsive: reduce image height on small screens */
+// @media (max-width: 640px) {
+//   .product-card {
+//     .product-link img {
+//       height: 20rem;
+//       max-height: 20rem;
+//     }
+//   }
+// }
+
+/* Optional helper: equal-height grid cells (if your grid does not already) */
+/* Use on the grid container: .product-grid { display: flex; flex-wrap: wrap; } */
+/* Not enabled by default to avoid interfering with Foundation grid. */
+/*
+.product-grid .product-card {
+  display: flex;
+  flex-direction: column;
+}
+*/
